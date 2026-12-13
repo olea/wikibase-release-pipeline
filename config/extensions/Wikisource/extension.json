@@ -1,0 +1,391 @@
+{
+	"name": "Wikisource",
+	"author": [
+		"Thomas Pellissier Tanon",
+		"Sam Wilson"
+	],
+	"url": "https://www.mediawiki.org/wiki/Extension:Wikisource",
+	"descriptionmsg": "wikisource-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": {
+		"MediaWiki": ">= 1.46"
+	},
+	"MessagesDirs": {
+		"Wikisource": [
+			"i18n"
+		]
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\Wikisource\\": "includes/"
+	},
+	"Hooks": {
+		"SidebarBeforeOutput": "SidebarBeforeOutput",
+		"ArticleViewHeader": "ArticleViewHeader",
+		"EditPage::showEditForm:initial": "EditPageShowEditFormInitial",
+		"GetPreferences": "GetPreferences",
+		"BeforePageDisplay": "BeforePageDisplay",
+		"WikibaseClientSiteLinksForItem": "MediaWiki\\Extension\\Wikisource\\WikibaseClientSiteLinksForItemHandler::provideSiteLinks"
+	},
+	"HookHandlers": {
+		"SidebarBeforeOutput": {
+			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\SidebarBeforeOutputHandler",
+			"services": [
+				"MainConfig",
+				"ContentLanguage"
+			],
+			"optional_services": [
+				"GadgetsRepo"
+			]
+		},
+		"ArticleViewHeader": {
+			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\ArticleViewHeaderHandler",
+			"services": [
+				"MainConfig",
+				"ContentLanguage"
+			]
+		},
+		"EditPageShowEditFormInitial": {
+			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\EditPageShowEditFormInitialHandler",
+			"services": [
+				"MainConfig",
+				"UserOptionsLookup"
+			]
+		},
+		"GetPreferences": {
+			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\GetPreferencesHandler"
+		},
+		"BeforePageDisplay": {
+			"class": "MediaWiki\\Extension\\Wikisource\\HookHandler\\BeforePageDisplayHandler",
+			"services": [
+				"UserGroupManager",
+				"MainConfig",
+				"ExtensionRegistry"
+			]
+		}
+	},
+	"ResourceFileModulePaths": {
+		"localBasePath": "modules",
+		"remoteExtPath": "Wikisource/modules"
+	},
+	"ResourceModules": {
+		"ext.wikisource.download": {
+			"dependencies": [
+				"oojs-ui-core",
+				"oojs-ui-widgets",
+				"oojs-ui.styles.icons-content",
+				"oojs-ui-windows"
+			],
+			"packageFiles": [
+				"ext.wikisource.WsExport/ext.wikisource.download.js",
+				"ext.wikisource.WsExport/ext.wikisource.DownloadDialog.js",
+				"ext.wikisource.WsExport/ext.wikisource.ChooserButton.js"
+			],
+			"styles": [
+				"ext.wikisource.WsExport/ext.wikisource.DownloadDialog.less"
+			],
+			"messages": [
+				"wikisource-download-button",
+				"wikisource-download-chooser-title",
+				"wikisource-download-chooser-epub",
+				"wikisource-download-chooser-epub-description",
+				"wikisource-download-chooser-mobi",
+				"wikisource-download-chooser-mobi-description",
+				"wikisource-download-chooser-pdf",
+				"wikisource-download-chooser-pdf-description",
+				"wikisource-download-chooser-different-format"
+			]
+		},
+		"ext.wikisource.bulkocr": {
+			"dependencies": [
+				"oojs-ui-core",
+				"oojs-ui-widgets",
+				"jquery",
+				"ext.wikisource.icons"
+			],
+			"packageFiles": [
+				"ext.wikisource.bulkocr/ext.wikisource.bulkocr.js",
+				"ext.wikisource.bulkocr/BulkOcrWidget.js"
+			],
+			"styles": [
+				"ext.wikisource.bulkocr/bulkocr.less"
+			],
+			"messages": [
+				"wikisource-bulkocr-button",
+				"wikisource-bulkocr-active-development-warning",
+				"wikisource-bulkocr-success-message",
+				"wikisource-bulkocr-no-pages-found",
+				"wikisource-bulkocr-in-progress",
+				"wikisource-bulkocr-fetch-pages-failed",
+				"wikisource-bulkocr-fetch-images-failed",
+				"wikisource-bulkocr-ocr-progress",
+				"wikisource-bulkocr-saving-progress",
+				"wikisource-bulkocr-saving-progress-with-failures"
+			]
+		},
+		"ext.wikisource.icons": {
+			"class": "MediaWiki\\ResourceLoader\\ImageModule",
+			"selector": ".ext-wikisource-icon-{name}",
+			"images": {
+				"desktop-and-printer": {
+					"file": "ext.wikisource.WsExport/icons/desktop-and-printer.svg"
+				},
+				"laptop-and-mobile": {
+					"file": "ext.wikisource.WsExport/icons/laptop-and-mobile.svg"
+				},
+				"tablet": {
+					"file": "ext.wikisource.WsExport/icons/tablet.svg"
+				},
+				"ocr-onboarding": {
+					"file": "ext.wikisource.OCR/OnboardingPopup.svg"
+				},
+				"bulk-ocr": {
+					"file": "ext.wikisource.bulkocr/icons/bulk-ocr.svg"
+				}
+			}
+		},
+		"ext.wikisource.OCR": {
+			"dependencies": [
+				"jquery.spinner",
+				"ext.proofreadpage.page.edit",
+				"mediawiki.api",
+				"mediawiki.pulsatingdot",
+				"ext.wikisource.icons",
+				"oojs-ui-core",
+				"oojs-ui-widgets",
+				"oojs-ui-windows",
+				"oojs-ui.styles.icons-movement",
+				"oojs-ui.styles.indicators",
+				"oojs-ui.styles.icons-editing-core"
+			],
+			"styles": [
+				"ext.wikisource.OCR/ExtractTextWidget.less",
+				"ext.wikisource.OCR/TextBoxWidget.less",
+				"ext.wikisource.OCR/OnboardingPopup.less"
+			],
+			"packageFiles": [
+				"ext.wikisource.OCR/index.js",
+				"ext.wikisource.OCR/OcrTool.js",
+				"ext.wikisource.OCR/ExtractTextWidget.js",
+				"ext.wikisource.OCR/OnboardingPopup.js",
+				"ext.wikisource.OCR/LoadingWidget.js",
+				"ext.wikisource.OCR/UndoWidget.js",
+				{
+					"name": "ext.wikisource.OCR/Langs.json",
+					"callback": "MediaWiki\\Extension\\Wikisource\\HookHandler\\EditPageShowEditFormInitialHandler::getLangs"
+				}
+			],
+			"skipStructureTest": true,
+			"messages": [
+				"wikisource-ocr-extract-text",
+				"wikisource-ocr-extract-text-title",
+				"wikisource-ocr-extract-progress",
+				"wikisource-ocr-extract-cancel",
+				"wikisource-ocr-extract-undo",
+				"wikisource-ocr-extract-close",
+				"wikisource-ocr-error",
+				"wikisource-ocr-no-text",
+				"wikisource-ocr-settings-menu",
+				"wikisource-ocr-engine",
+				"wikisource-ocr-engine-tesseract",
+				"wikisource-ocr-engine-google",
+				"wikisource-ocr-engine-transkribus",
+				"wikisource-ocr-engine-line-model-checkbox-label",
+				"wikisource-ocr-advanced",
+				"wikisource-ocr-advanced-title",
+				"wikisource-ocr-onboarding-title",
+				"wikisource-ocr-onboarding-text",
+				"wikisource-ocr-onboarding-button",
+				"wikisource-ocr-language-dropdown-label",
+				"wikisource-ocr-model-dropdown-label"
+			]
+		}
+	},
+	"config": {
+		"WikisourceWikibaseEditionProperty": {
+			"value": "P747"
+		},
+		"WikisourceWikibaseEditionOfProperty": {
+			"value": "P629"
+		},
+		"WikisourceWsExportUrl": {
+			"value": "https://ws-export.wmcloud.org"
+		},
+		"WikisourceEnableOcr": {
+			"value": true
+		},
+		"WikisourceOcrUrl": {
+			"value": "https://ocr.wmcloud.org/"
+		},
+		"WikisourceEnableBulkOcr": {
+			"value": false
+		},
+		"WikisourceHttpProxy": {
+			"value": false,
+			"description": "HTTP proxy URL to use for requests to external APIs."
+		},
+		"WikisourceTranskribusModels": {
+			"value": {
+				"banwikisource": {
+					"htr": [
+						"bali"
+					],
+					"line": 45612
+				},
+				"bnwikisource": {
+					"htr": [
+						"ben-print",
+						"dev"
+					]
+				},
+				"cswikisource": {
+					"htr": [
+						"cs-space",
+						"cs-no-space"
+					]
+				},
+				"dawikisource": {
+					"htr": [
+						"da-goth",
+						"da-goth-print",
+						"da-gjen"
+					]
+				},
+				"dewikisource": {
+					"htr": [
+						"ger-hd-m1",
+						"ger-15"
+					]
+				},
+				"elwikisource": {
+					"htr": [
+						"el-ligo",
+						"el-print"
+					]
+				},
+				"enwikisource": {
+					"htr": [
+						"en-b2022",
+						"en-handwritten-m3",
+						"en-print-m1",
+						"en-typewriter"
+					]
+				},
+				"eswikisource": {
+					"htr": [
+						"es-md",
+						"es-redonda-extended-v1_2"
+					]
+				},
+				"etwikisource": {
+					"htr": [
+						"et-court"
+					]
+				},
+				"fiwikisource": {
+					"htr": [
+						"fin"
+					]
+				},
+				"frwikisource": {
+					"htr": [
+						"fr-m1"
+					]
+				},
+				"hewikisource": {
+					"htr": [
+						"he-dijest"
+					]
+				},
+				"huwikisource": {
+					"htr": [
+						"hu-hand-19"
+					]
+				},
+				"itwikisource": {
+					"htr": [
+						"it-hd-m1"
+					]
+				},
+				"lawikisource": {
+					"htr": [
+						"la-caro",
+						"la-med",
+						"la-neo"
+					]
+				},
+				"nlwikisource": {
+					"htr": [
+						"de-17",
+						"nl-1605",
+						"nl-mount",
+						"nl-news"
+					]
+				},
+				"nowikisource": {
+					"htr": [
+						"no-1820",
+						"no-1874"
+					]
+				},
+				"plwikisource": {
+					"htr": [
+						"pl-m2"
+					]
+				},
+				"ptwikisource": {
+					"htr": [
+						"pt-m1",
+						"pt-17",
+						"pt-hd"
+					]
+				},
+				"rowikisource": {
+					"htr": [
+						"ro-print"
+					]
+				},
+				"ruwikisource": {
+					"htr": [
+						"rus-hd-2",
+						"rus-print"
+					]
+				},
+				"sawikisource": {
+					"htr": [
+						"san"
+					]
+				},
+				"skwikisource": {
+					"htr": [
+						"sk-hand"
+					]
+				},
+				"slwikisource": {
+					"htr": [
+						"sl-hand-18"
+					]
+				},
+				"svwikisource": {
+					"htr": [
+						"swe-3",
+						"swe-lion-i"
+					]
+				},
+				"ukwikisource": {
+					"htr": [
+						"uk-20th-print",
+						"uk-generic-handwriting-1",
+						"uk-wikisource-print"
+					]
+				},
+				"yiwikisource": {
+					"htr": [
+						"yi-hd"
+					]
+				}
+			}
+		}
+	},
+	"manifest_version": 2
+}

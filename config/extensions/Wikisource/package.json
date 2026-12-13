@@ -1,0 +1,16 @@
+{
+	"name": "Wikisource",
+	"private": true,
+	"scripts": {
+		"test": "grunt test",
+		"fix": "grunt fix"
+	},
+	"devDependencies": {
+		"eslint-config-wikimedia": "0.32.6",
+		"grunt": "1.6.3",
+		"grunt-banana-checker": "0.13.0",
+		"grunt-eslint": "24.3.0",
+		"grunt-stylelint": "0.20.1",
+		"stylelint-config-wikimedia": "0.18.0"
+	}
+}

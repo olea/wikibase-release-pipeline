@@ -1,0 +1,90 @@
+<?php
+
+namespace Wikibase\Lexeme;
+
+use MediaWiki\MediaWikiServices;
+use Psr\Container\ContainerInterface;
+use Wikibase\Lexeme\DataAccess\ChangeOp\Validation\LemmaTermValidator;
+use Wikibase\Lexeme\DataAccess\Store\LemmaLookup;
+use Wikibase\Lexeme\Interactors\MergeLexemes\MergeLexemesInteractor;
+use Wikibase\Lexeme\Presentation\ChangeOp\Deserialization\EditFormChangeOpDeserializer;
+use Wikibase\Lib\ContentLanguages;
+use Wikibase\Lib\Store\ItemOrderProvider;
+use Wikibase\Repo\Api\EntitySearchHelper;
+
+/**
+ * @license GPL-2.0-or-later
+ */
+class WikibaseLexemeServices {
+
+	public static function getFormSearchHelper(
+		?ContainerInterface $services = null
+	): EntitySearchHelper {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexeme.FormSearchHelper' );
+	}
+
+	public static function getLexemeSearchHelper(
+		?ContainerInterface $services = null
+	): EntitySearchHelper {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexeme.LexemeSearchHelper' );
+	}
+
+	public static function getSenseSearchHelper(
+		?ContainerInterface $services = null
+	): EntitySearchHelper {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexeme.SenseSearchHelper' );
+	}
+
+	public static function getTermLanguages(
+		?ContainerInterface $services = null
+	): ContentLanguages {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeTermLanguages' );
+	}
+
+	public static function getMobileView(
+		?ContainerInterface $services = null
+	): bool {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeMobileView' );
+	}
+
+	public static function getLemmaLookup(
+		?ContainerInterface $services = null
+	): LemmaLookup {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeLemmaLookup' );
+	}
+
+	public static function getLemmaTermValidator(
+		?ContainerInterface $services = null
+	): LemmaTermValidator {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeLemmaTermValidator' );
+	}
+
+	public static function getEditFormChangeOpDeserializer(
+		?ContainerInterface $services = null
+	): EditFormChangeOpDeserializer {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeEditFormChangeOpDeserializer' );
+	}
+
+	public static function getGrammaticalFeaturesOrderProvider(
+		?ContainerInterface $services = null
+	): ItemOrderProvider {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeGrammaticalFeaturesOrderProvider' );
+	}
+
+	public static function getMergeLexemesInteractor(
+		?ContainerInterface $services = null
+	): MergeLexemesInteractor {
+		return ( $services ?: MediaWikiServices::getInstance() )
+			->get( 'WikibaseLexemeMergeLexemesInteractor' );
+	}
+
+}

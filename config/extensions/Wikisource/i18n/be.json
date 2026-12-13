@@ -1,0 +1,42 @@
+{
+	"@metadata": {
+		"authors": [
+			"Chadyka",
+			"Kareyac",
+			"No Sleep till Krupki",
+			"Plaga med",
+			"Ucukor"
+		]
+	},
+	"wikisource-desc": "Налады MediaWiki для Вікікрыніцаў",
+	"wikisource-export-portlet": "Друк/экспарт",
+	"wikisource-download-epub": "Спампаваць EPUB",
+	"wikisource-download-epub-tooltip": "Спампаваць EPUB-версію гэтага твора",
+	"wikisource-download-mobi": "Спампаваць MOBI",
+	"wikisource-download-mobi-tooltip": "Спампаваць MOBI-версію гэтага твора",
+	"wikisource-download-pdf": "Спампаваць PDF",
+	"wikisource-download-pdf-tooltip": "Спампаваць PDF-версію гэтага твора",
+	"wikisource-download-choose": "Іншыя фарматы",
+	"wikisource-download-choose-tooltip": "Адкрыць форму, каб выбраць іншыя фарматы і шрыфты і г.д.",
+	"wikisource-download-button": "Спампаваць",
+	"wikisource-download-chooser-title": "Выбраць фармат",
+	"wikisource-download-chooser-epub-description": "для камп'ютараў, мабільных тэлефонаў, планшэтаў",
+	"wikisource-download-chooser-mobi-description": "для Kindle",
+	"wikisource-download-chooser-pdf-description": "для вялікіх экранаў і друку",
+	"wikisource-download-chooser-different-format": "Шукаеце іншы фармат?",
+	"wikisource-ocr-extract-text": "Аблічбаваць тэкст",
+	"wikisource-ocr-extract-progress": "Аблічбоўка тэксту з выявы...",
+	"wikisource-ocr-extract-cancel": "Скасаваць",
+	"wikisource-ocr-extract-undo": "Скасаваць аблічбоўку",
+	"wikisource-ocr-extract-close": "Закрыць гэта апавяшчэнне",
+	"wikisource-ocr-extract-text-title": "Атрымаць OCR-тэкст гэтай выявы",
+	"wikisource-ocr-error": "Памылка інструменту OCR: $1",
+	"wikisource-ocr-no-text": "Інструмент OCR не вярнуў ніякага тэксту.",
+	"wikisource-ocr-settings-menu": "Змяніць налады OCR",
+	"wikisource-ocr-engine": "Выбраць прадвызначаны інструмент аблічбоўкі тэксту",
+	"wikisource-ocr-advanced": "Пашыраныя налады",
+	"wikisource-ocr-advanced-title": "Адкрыць форму пашыраных наладаў у новай укладцы",
+	"wikisource-ocr-onboarding-title": "Аблічбаваць выявы ў тэкст",
+	"wikisource-ocr-onboarding-text": "Ператварыце адсканаваныя дакументы ў тэкст, які можна рэдагаваць, з дапамогай аптычнага распазнавання сімвалаў (OCR).",
+	"wikisource-ocr-onboarding-button": "Так, зразумела"
+}
