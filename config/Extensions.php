@@ -14,6 +14,7 @@ wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'MultimediaViewer' );
 wfLoadExtension( 'PageImages' );
 wfLoadExtension( 'PdfHandler' );
+$wgFileExtensions[] = 'pdf';
 
 wfLoadExtension( 'extensions/MediaSearch' );
 // Use Monumenta's own APIs for results and entity autocomplete.
