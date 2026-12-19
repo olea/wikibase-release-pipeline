@@ -9,6 +9,11 @@ wfLoadExtension( 'extensions/ProofreadPage' );
 $wgWikisourceEnableOcr = false;
 
 wfLoadExtension( 'extensions/TemplateSandbox' );
+wfLoadExtension( 'TemplateData' );
+
+wfLoadExtension( 'MultimediaViewer' );
+wfLoadExtension( 'PageImages' );
+wfLoadExtension( 'PdfHandler' );
 
 wfLoadExtension( 'extensions/MediaSearch' );
 // Use Monumenta's own APIs for results and entity autocomplete.
@@ -29,3 +34,4 @@ $wgVipsOptions = [
 		],
 	],
 ];
+wfLoadExtension( 'extensions/ConfirmAccount' );
