@@ -7,3 +7,4 @@ repos:
         language: system
         files: '\.(js|ts|json)$'
         pass_filenames: false
+
