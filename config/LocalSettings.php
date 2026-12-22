@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/Extensions.php';
+
 $wgSitename = 'Monumenta';
 $wgMetaNamespace = 'Proiektu';
 $wgLanguageCode = 'eu';

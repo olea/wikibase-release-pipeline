@@ -2,7 +2,7 @@
 
 This directory contains configuration files used by Wikibase Suite (WBS). Some files are generated during first setup. Back up this folder regularly, because it can contain local changes, passwords, and generated service configuration.
 
-Monumenta tracks its non-secret MediaWiki customizations in `LocalSettings.php`. Keep credentials in the Ansible Vault or generated `.env`, not in this file. Ansible copies the committed file into persistent configuration and restarts `wikibase` and `wikibase-jobrunner` when it changes.
+Monumenta tracks its non-secret MediaWiki customizations in `LocalSettings.php`. Keep the WBS setup-generated `require_once __DIR__ . '/Extensions.php';` include at the top so registrations in `Extensions.php` load. Keep credentials in the Ansible Vault or generated `.env`, not in this file. Ansible copies the committed file into persistent configuration and restarts `wikibase` and `wikibase-jobrunner` when it changes.
 
 Find information on how to run WBS in the [top-level README](../README.md).
 
