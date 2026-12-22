@@ -1,0 +1,11 @@
+{
+	"@metadata": {
+		"authors": [
+			"Bennylin",
+			"Penyuwangi"
+		]
+	},
+	"spl3-desc": "Menambahkan tag <code>&lt;splist /&gt;</code> yang membuat daftar subhalaman dari sebuah halaman.",
+	"spl3_debug": "Nilai paramater yang tidak diketahui untuk $1.",
+	"spl3_nosubpages": "$1 tidak memiliki upa halaman untuk didaftarkan."
+}

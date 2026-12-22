@@ -7,7 +7,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 SCRIPTS = Path(__file__).resolve().parents[1]
 INSTALLER = "install-monumenta-extensions.py"
 
@@ -38,7 +37,13 @@ class InstallationTest(unittest.TestCase):
         )
 
     def installer(self, *names):
-        return [sys.executable, str(self.scripts / INSTALLER), "--downloader", str(self.downloader), *names]
+        return [
+            sys.executable,
+            str(self.scripts / INSTALLER),
+            "--downloader",
+            str(self.downloader),
+            *names,
+        ]
 
     def install(self, *names, succeeds=True):
         result = subprocess.run(self.installer(*names), text=True, capture_output=True)
@@ -64,6 +69,16 @@ class InstallationTest(unittest.TestCase):
         self.assertEqual(self.registry.read_text(), expected)
         self.assertEqual(self.calls.read_text(), "Example 1.46\n")
 
+    def test_installs_subpagelist3_from_the_mediawiki_146_release(self):
+        self.fixture("SubPageList3")
+        self.install("SubPageList3")
+        self.assertTrue((self.extensions / "SubPageList3" / "extension.json").is_file())
+        self.assertEqual(
+            self.registry.read_text(),
+            "<?php\nwfLoadExtension( 'extensions/SubPageList3' );\n",
+        )
+        self.assertEqual(self.calls.read_text(), "SubPageList3 1.46\n")
+
     def test_preserves_existing_php_and_ignores_commented_registration(self):
         self.fixture("Example")
         original = "<?php\n/*\nwfLoadExtension( 'extensions/Example' );\n*/\n?>\n"
@@ -82,19 +97,28 @@ class InstallationTest(unittest.TestCase):
         self.assertEqual(self.registry.read_text(), original)
 
     def test_rejects_bundled_and_invalid_names_before_downloading(self):
-        self.assertIn("already ships", self.install("Example", "TemplateData", succeeds=False).stderr)
-        self.assertIn("Invalid extension", self.install("Example;", succeeds=False).stderr)
+        self.assertIn(
+            "already ships",
+            self.install("Example", "TemplateData", succeeds=False).stderr,
+        )
+        self.assertIn(
+            "Invalid extension", self.install("Example;", succeeds=False).stderr
+        )
         self.assertFalse(self.calls.exists())
 
     def test_rejects_archive_entries_outside_the_extension(self):
         self.fixture("Example", tarfile.TarInfo("AnotherExtension/file.txt"))
-        self.assertIn("Unexpected archive entry", self.install("Example", succeeds=False).stderr)
+        self.assertIn(
+            "Unexpected archive entry", self.install("Example", succeeds=False).stderr
+        )
         self.assertFalse(self.registry.exists())
         self.assertEqual(list(self.extensions.iterdir()), [])
 
     def test_rejects_nested_git_metadata(self):
         self.fixture("Example", tarfile.TarInfo("Example/.git/config"))
-        self.assertIn("Unexpected archive entry", self.install("Example", succeeds=False).stderr)
+        self.assertIn(
+            "Unexpected archive entry", self.install("Example", succeeds=False).stderr
+        )
         self.assertEqual(list(self.extensions.iterdir()), [])
 
     def test_rejects_archive_links(self):
@@ -102,7 +126,9 @@ class InstallationTest(unittest.TestCase):
         entry.type = tarfile.SYMTYPE
         entry.linkname = "extension.json"
         self.fixture("Example", entry)
-        self.assertIn("Unexpected archive entry", self.install("Example", succeeds=False).stderr)
+        self.assertIn(
+            "Unexpected archive entry", self.install("Example", succeeds=False).stderr
+        )
         self.assertFalse(self.registry.exists())
 
     def test_failed_batch_preserves_checkout(self):
@@ -115,7 +141,9 @@ class InstallationTest(unittest.TestCase):
 
     def test_concurrent_runs_share_one_registration_and_download(self):
         self.fixture("Example")
-        with subprocess.Popen(self.installer("Example"), text=True, stderr=subprocess.PIPE) as first:
+        with subprocess.Popen(
+            self.installer("Example"), text=True, stderr=subprocess.PIPE
+        ) as first:
             self.install("Example")
             _, stderr = first.communicate(timeout=10)
             self.assertEqual(first.returncode, 0, stderr)

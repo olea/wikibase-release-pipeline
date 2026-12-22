@@ -36,3 +36,4 @@ $wgVipsOptions = [
 	],
 ];
 wfLoadExtension( 'extensions/ConfirmAccount' );
+wfLoadExtension( 'extensions/SubPageList3' );
