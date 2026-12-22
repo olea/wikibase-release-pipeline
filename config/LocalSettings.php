@@ -37,7 +37,7 @@ $wgConfirmAccountRequestFormItems = [
 ];
 
 $wgMaxUploadSize = 1024 * 1024 * 200;
-$wgGroupPermissions['autoconfirmed']['upload_by_url'] = true;
+$wgGroupPermissions['autoconfirmed']['upload_by_url'] = false;
 $wgAllowCopyUploads = true;
 $wgCopyUploadsFromSpecialUpload = true;
 # $wgCopyUploadsDomains = '';
@@ -72,3 +72,22 @@ $wgGroupPermissions['sysop']['editadmin'] = true;
 // Allow only sysops to add or change Wikibase properties.
 $wgNamespaceProtection[WB_NS_PROPERTY] = [ 'editwbprop' ];
 $wgGroupPermissions['sysop']['editwbprop'] = true;
+
+// Enable VisualEditor in the approved Monumenta namespaces.
+$wgVisualEditorAvailableNamespaces = [
+	'Project' => true,
+	'File' => false,
+	'Extra' => true,
+	'Proiektu' => true,
+	'Fitxategi' => false,
+	'Orrialde' => false,
+	'Bertsio' => true,
+	'Admin' => true,
+	'Erauzkin' => false,
+	'Aurkibide' => false,
+	'_merge_strategy' => 'array_plus',
+];
+
+// Enable the enhanced WikiEditor toolbar by default and hide its preference toggle.
+$wgDefaultUserOptions['usebetatoolbar'] = 1;
+$wgHiddenPrefs[] = 'usebetatoolbar';

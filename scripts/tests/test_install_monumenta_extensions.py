@@ -79,6 +79,20 @@ class InstallationTest(unittest.TestCase):
         )
         self.assertEqual(self.calls.read_text(), "SubPageList3 1.46\n")
 
+    def test_installs_pdfhandler_and_wikieditor_as_non_bundled(self):
+        self.fixture("PdfHandler")
+        self.fixture("WikiEditor")
+        self.install("PdfHandler", "WikiEditor")
+        self.assertTrue((self.extensions / "PdfHandler" / "extension.json").is_file())
+        self.assertTrue((self.extensions / "WikiEditor" / "extension.json").is_file())
+        self.assertEqual(
+            self.registry.read_text(),
+            "<?php\n"
+            "wfLoadExtension( 'extensions/PdfHandler' );\n"
+            "wfLoadExtension( 'extensions/WikiEditor' );\n",
+        )
+        self.assertEqual(self.calls.read_text(), "PdfHandler 1.46\nWikiEditor 1.46\n")
+
     def test_preserves_existing_php_and_ignores_commented_registration(self):
         self.fixture("Example")
         original = "<?php\n/*\nwfLoadExtension( 'extensions/Example' );\n*/\n?>\n"

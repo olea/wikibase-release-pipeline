@@ -13,7 +13,7 @@ wfLoadExtension( 'TemplateData' );
 
 wfLoadExtension( 'MultimediaViewer' );
 wfLoadExtension( 'PageImages' );
-wfLoadExtension( 'PdfHandler' );
+wfLoadExtension( 'extensions/PdfHandler' );
 $wgFileExtensions[] = 'pdf';
 
 wfLoadExtension( 'extensions/MediaSearch' );
@@ -37,3 +37,4 @@ $wgVipsOptions = [
 ];
 wfLoadExtension( 'extensions/ConfirmAccount' );
 wfLoadExtension( 'extensions/SubPageList3' );
+wfLoadExtension( 'extensions/WikiEditor' );
