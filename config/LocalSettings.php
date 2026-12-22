@@ -53,6 +53,8 @@ define( 'NS_BERTSIO', 3002 );
 define( 'NS_BERTSIO_TALK', 3003 );
 define( 'NS_ERAUZKIN', 3004 );
 define( 'NS_ERAUZKIN_TALK', 3005 );
+define( 'NS_ITURRI', 104 );
+define( 'NS_ITURRI_TALK', 105 );
 
 $wgExtraNamespaces[NS_ADMIN] = 'Admin';
 $wgExtraNamespaces[NS_ADMIN_TALK] = 'Admin_talk';
@@ -60,6 +62,8 @@ $wgExtraNamespaces[NS_BERTSIO] = 'Bertsio';
 $wgExtraNamespaces[NS_BERTSIO_TALK] = 'Bertsio_talk';
 $wgExtraNamespaces[NS_ERAUZKIN] = 'Erauzkin';
 $wgExtraNamespaces[NS_ERAUZKIN_TALK] = 'Erauzkin_talk';
+$wgExtraNamespaces[NS_ITURRI] = 'Iturri';
+$wgExtraNamespaces[NS_ITURRI_TALK] = 'Iturri_talk';
 
 $wgNamespaceProtection[NS_ADMIN] = [ 'editadmin' ];
 $wgNamespacesWithSubpages[NS_ADMIN] = true;
