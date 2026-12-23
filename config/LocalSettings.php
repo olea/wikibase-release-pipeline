@@ -106,3 +106,8 @@ $wgVisualEditorAvailableNamespaces = [
 // Enable the enhanced WikiEditor toolbar by default and hide its preference toggle.
 $wgDefaultUserOptions['usebetatoolbar'] = 1;
 $wgHiddenPrefs[] = 'usebetatoolbar';
+
+// Media settings for ImageMap.
+$wgEnableUploads = true;
+$wgUseImageMagick = true;
+$wgImageMagickConvertCommand = '/usr/bin/convert';

@@ -5,6 +5,8 @@ wfLoadExtension( 'Cite' );
 wfLoadExtension( 'CiteThisPage' );
 wfLoadExtension( 'WikiEditor' );
 wfLoadExtension( 'CodeEditor' );
+wfLoadExtension( 'ImageMap' );
+wfLoadExtension( 'Poem' );
 wfLoadExtension( 'TemplateData' );
 wfLoadExtension( 'MultimediaViewer' );
 wfLoadExtension( 'PageImages' );
