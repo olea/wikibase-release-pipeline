@@ -1,5 +1,17 @@
 <?php
 
+// Enable the extensions supplied by the WBS image.
+wfLoadExtension( 'Cite' );
+wfLoadExtension( 'CiteThisPage' );
+wfLoadExtension( 'WikiEditor' );
+wfLoadExtension( 'CodeEditor' );
+wfLoadExtension( 'TemplateData' );
+wfLoadExtension( 'MultimediaViewer' );
+wfLoadExtension( 'PageImages' );
+wfLoadExtension( 'PdfHandler' );
+wfLoadExtension( 'Thanks' );
+$wgFileExtensions[] = 'pdf';
+
 wfLoadExtension( 'extensions/WikibaseLexeme' );
 wfLoadExtension( 'extensions/WikibaseLexemeCirrusSearch' );
 $wgLexemeUseCirrus = true;
@@ -9,12 +21,6 @@ wfLoadExtension( 'extensions/ProofreadPage' );
 $wgWikisourceEnableOcr = false;
 
 wfLoadExtension( 'extensions/TemplateSandbox' );
-wfLoadExtension( 'TemplateData' );
-
-wfLoadExtension( 'MultimediaViewer' );
-wfLoadExtension( 'PageImages' );
-wfLoadExtension( 'extensions/PdfHandler' );
-$wgFileExtensions[] = 'pdf';
 
 wfLoadExtension( 'extensions/MediaSearch' );
 // Use Monumenta's own APIs for results and entity autocomplete.
@@ -37,4 +43,3 @@ $wgVipsOptions = [
 ];
 wfLoadExtension( 'extensions/ConfirmAccount' );
 wfLoadExtension( 'extensions/SubPageList3' );
-wfLoadExtension( 'extensions/WikiEditor' );

@@ -79,19 +79,13 @@ class InstallationTest(unittest.TestCase):
         )
         self.assertEqual(self.calls.read_text(), "SubPageList3 1.46\n")
 
-    def test_installs_pdfhandler_and_wikieditor_as_non_bundled(self):
-        self.fixture("PdfHandler")
-        self.fixture("WikiEditor")
-        self.install("PdfHandler", "WikiEditor")
-        self.assertTrue((self.extensions / "PdfHandler" / "extension.json").is_file())
-        self.assertTrue((self.extensions / "WikiEditor" / "extension.json").is_file())
-        self.assertEqual(
-            self.registry.read_text(),
-            "<?php\n"
-            "wfLoadExtension( 'extensions/PdfHandler' );\n"
-            "wfLoadExtension( 'extensions/WikiEditor' );\n",
-        )
-        self.assertEqual(self.calls.read_text(), "PdfHandler 1.46\nWikiEditor 1.46\n")
+    def test_rejects_pdfhandler_and_wikieditor_as_bundled(self):
+        for name in ("PdfHandler", "WikiEditor"):
+            with self.subTest(name=name):
+                result = self.install(name, succeeds=False)
+                self.assertIn("already ships with Wikibase Suite", result.stderr)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse(self.registry.exists())
 
     def test_preserves_existing_php_and_ignores_commented_registration(self):
         self.fixture("Example")

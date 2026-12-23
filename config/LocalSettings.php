@@ -53,8 +53,12 @@ define( 'NS_BERTSIO', 3002 );
 define( 'NS_BERTSIO_TALK', 3003 );
 define( 'NS_ERAUZKIN', 3004 );
 define( 'NS_ERAUZKIN_TALK', 3005 );
-define( 'NS_ITURRI', 104 );
-define( 'NS_ITURRI_TALK', 105 );
+define( 'NS_KOLAZIO', 3006 );
+define( 'NS_KOLAZIO_TALK', 3007 );
+
+$wgContentNamespaces[] = NS_BERTSIO;
+$wgContentNamespaces[] = NS_ERAUZKIN;
+$wgContentNamespaces[] = NS_KOLAZIO;
 
 $wgExtraNamespaces[NS_ADMIN] = 'Admin';
 $wgExtraNamespaces[NS_ADMIN_TALK] = 'Admin_talk';
@@ -62,12 +66,23 @@ $wgExtraNamespaces[NS_BERTSIO] = 'Bertsio';
 $wgExtraNamespaces[NS_BERTSIO_TALK] = 'Bertsio_talk';
 $wgExtraNamespaces[NS_ERAUZKIN] = 'Erauzkin';
 $wgExtraNamespaces[NS_ERAUZKIN_TALK] = 'Erauzkin_talk';
-$wgExtraNamespaces[NS_ITURRI] = 'Iturri';
-$wgExtraNamespaces[NS_ITURRI_TALK] = 'Iturri_talk';
+$wgExtraNamespaces[NS_KOLAZIO] = 'Kolazio';
+$wgExtraNamespaces[NS_KOLAZIO_TALK] = 'Kolazio_talk';
 
 $wgNamespaceProtection[NS_ADMIN] = [ 'editadmin' ];
 $wgNamespacesWithSubpages[NS_ADMIN] = true;
 $wgGroupPermissions['sysop']['editadmin'] = true;
+
+// Rename the existing ProofreadPage namespace without changing its ID.
+define( 'NS_PROOFREAD_PAGE', 250 );
+define( 'NS_PROOFREAD_PAGE_TALK', 251 );
+$wgProofreadPageNamespaceIds['page'] = NS_PROOFREAD_PAGE;
+$wgExtraNamespaces[NS_PROOFREAD_PAGE] = 'Iturri';
+$wgExtraNamespaces[NS_PROOFREAD_PAGE_TALK] = 'Iturri_talk';
+$wgNamespacesWithSubpages[NS_PROOFREAD_PAGE] = true;
+$wgNamespacesWithSubpages[NS_PROOFREAD_PAGE_TALK] = true;
+$wgNamespaceAliases['Orrialde'] = NS_PROOFREAD_PAGE;
+$wgNamespaceAliases['Orrialde_eztabaida'] = NS_PROOFREAD_PAGE_TALK;
 
 // Allow only sysops to add or change Wikibase properties.
 $wgNamespaceProtection[WB_NS_PROPERTY] = [ 'editwbprop' ];
@@ -80,11 +95,11 @@ $wgVisualEditorAvailableNamespaces = [
 	'Extra' => true,
 	'Proiektu' => true,
 	'Fitxategi' => false,
-	'Orrialde' => false,
+	'Page' => false,
 	'Bertsio' => true,
 	'Admin' => true,
 	'Erauzkin' => false,
-	'Aurkibide' => false,
+	'Index' => false,
 	'_merge_strategy' => 'array_plus',
 ];
 
